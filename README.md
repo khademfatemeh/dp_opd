@@ -317,7 +317,7 @@ If you find this code or the paper useful, please cite:
 ```bibtex
 @article{dpopd2025,
   title={DP-OPD: Differentially Private On-Policy Distillation for Language Models},
-  author={Khadem, Fatemeh and Mousavi, fkhadem and Fang, Yi and Liu, Yuhong},
+  author={Khadem, Fatemeh and Mousavi, Sajad and Fang, Yi and Liu, Yuhong},
   journal={arXiv preprint},
   year={2025},
   url={https://arxiv.org/abs/XXXX.XXXXX}
