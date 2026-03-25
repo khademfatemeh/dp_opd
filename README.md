@@ -315,7 +315,7 @@ This saves checkpoints as `pytorch_model.bin` (like dp_compress) instead of `mod
 If you find this code or the paper useful, please cite:
 
 ```bibtex
-@article{dpopd2025,
+@article{dpopd2026,
   title={DP-OPD: Differentially Private On-Policy Distillation for Language Models},
   author={Khadem, Fatemeh and Mousavi, Sajad and Fang, Yi and Liu, Yuhong},
   journal={arXiv preprint},
