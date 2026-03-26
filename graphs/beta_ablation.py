@@ -13,8 +13,8 @@ plt.rcParams.update({
 
 # Data you reported
 beta = [0.0, 0.3, 0.5, 0.7, 1.0]
-ppl  = [30.63, 32.63, 32.76, 34.96, 35.81]
-epochs = [40, 40, 40, 19, 19]  # current status
+ppl  = [30.63, 32.63, 32.76, 33.58, 34.31]
+epochs = [40, 40, 40, 40, 40]  # current status
 
 # Split by epoch count so we can style them differently
 beta_40 = [b for b, e in zip(beta, epochs) if e == 40]
@@ -26,11 +26,11 @@ ppl_19  = [p for p, e in zip(ppl, epochs) if e == 19]
 fig, ax = plt.subplots(figsize=(6.5, 4.2))
 
 # Line connecting all points (overall trend)
-ax.plot(beta, ppl, marker="o", linewidth=2, label="PPL (current)", markersize=8)
+ax.plot(beta, ppl, marker="o", linewidth=2, label="PPL", markersize=8)
 
 # Overlay markers to indicate different epoch budgets
-ax.scatter(beta_40, ppl_40, s=100, marker="o", label="40 epochs", zorder=3)
-ax.scatter(beta_19, ppl_19, s=100, marker="s", label="19 epochs (partial)", zorder=3)
+# ax.scatter(beta_40, ppl_40, s=100, marker="o", label="40 epochs", zorder=3)
+# ax.scatter(beta_19, ppl_19, s=100, marker="s", label="19 epochs (partial)", zorder=3)
 
 ax.set_xlabel(r"$\beta$")
 ax.set_ylabel("Test PPL (lower is better)")
