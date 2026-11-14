@@ -310,10 +310,7 @@ RuntimeError: Some tensors share memory (lm_head.weight, wte.weight)
 
 This saves checkpoints as `pytorch_model.bin` (like dp_compress) instead of `model.safetensors`.
 
-## Anonymous review materials
-
-Author-identifying citation details are omitted for anonymous review. Third-party
-licenses, notices, and citations in `dp-transformers/` are retained.
+## Running the scripts
 
 The Yelp launchers `run_dp_opd.sh` and `run_dp_opd_gold.sh`, the BigPatent launcher
 `run_dp_opd_gkd_bigpatent.sh`, and `run_results.sh` accept a `DATA_DIR` environment
