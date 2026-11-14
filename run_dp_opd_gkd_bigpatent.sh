@@ -34,12 +34,8 @@ USE_TENSORBOARD=True
 # Device: Set to False to use CUDA/GPU if available
 USE_CPU=False  # GPU training enabled
 
-# Data directory - UPDATE THIS to your Big Patent data location
-# New server (35.193.77.102): /workspace/data/big_patent
-# Old server: /home/fkhadem/Documents/data/big_patent
-# Local Mac: /Users/sajad/Documents/New\ research/data/big_patent
-# DATA_DIR=/workspace/data/big_patent
-DATA_DIR=/Users/fkhadem/Documents/New\ research/data/big_patent
+# Override DATA_DIR with your preprocessed BigPatent directory.
+DATA_DIR="${DATA_DIR:-./data/big_patent}"
 
 # Set save_strategy based on LOAD_BEST
 if [ "$LOAD_BEST" = "True" ]; then
@@ -102,6 +98,6 @@ python3 train_dp_opd_gkd.py \
 
 # Then access from your browser via SSH tunnel:
 # On your Mac:
-# ssh -L 6006:localhost:6006 fkhadem@server_ip
+# ssh -L 6006:localhost:6006 user@server_ip
 
 # Open in browser: http://localhost:6006

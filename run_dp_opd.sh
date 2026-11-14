@@ -49,8 +49,11 @@ else
     DEVICE_ARGS=""
 fi
 
+# Override DATA_DIR with your preprocessed Yelp directory.
+DATA_DIR="${DATA_DIR:-./data/yelp}"
+
 python train_dp_opd.py \
-    --data_dir /Users/sajad/Documents/New\ research/data/yelp \
+    --data_dir "$DATA_DIR" \
     --dataset_name yelp \
     --student_model_name distilgpt2 \
     --teacher_model_name gpt2-large \

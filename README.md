@@ -310,16 +310,19 @@ RuntimeError: Some tensors share memory (lm_head.weight, wte.weight)
 
 This saves checkpoints as `pytorch_model.bin` (like dp_compress) instead of `model.safetensors`.
 
-## Citation
+## Anonymous review materials
 
-If you find this code or the paper useful, please cite:
+Author-identifying citation details are omitted for anonymous review. Third-party
+licenses, notices, and citations in `dp-transformers/` are retained.
 
-```bibtex
-@article{dpopd2026,
-  title={DP-OPD: Differentially Private On-Policy Distillation for Language Models},
-  author={Khadem, Fatemeh and Mousavi, Sajad and Fang, Yi and Liu, Yuhong},
-  journal={arXiv preprint},
-  year={2025},
-  url={https://arxiv.org/abs/XXXX.XXXXX}
-}
+The Yelp launchers `run_dp_opd.sh` and `run_dp_opd_gold.sh`, the BigPatent launcher
+`run_dp_opd_gkd_bigpatent.sh`, and `run_results.sh` accept a `DATA_DIR` environment
+override. For example:
+
+```bash
+DATA_DIR=/path/to/data/big_patent bash run_dp_opd_gkd_bigpatent.sh
+DATA_DIR=/path/to/data/yelp bash run_results.sh /path/to/checkpoint
 ```
+
+For Slurm, submit from the repository directory or set `PROJECT_DIR` to its path.
+Adjust partition, resources, and virtual-environment location for your cluster.

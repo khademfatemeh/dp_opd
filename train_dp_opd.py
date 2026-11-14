@@ -144,7 +144,7 @@ def main(args):
             trainer.model._module.save_pretrained(train_args.output_dir)
             tokenizer.save_pretrained(train_args.output_dir)
         else:
-        trainer.save_model()
+            trainer.save_model()
         trainer.log_metrics("train", metrics)
         trainer.save_metrics("train", metrics)
 

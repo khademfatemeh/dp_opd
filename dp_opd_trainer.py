@@ -42,7 +42,7 @@ class PrivateOPDTrainer(dp_transformers.dp_utils.OpacusDPTrainer):
         if int(transformers.__version__.split('.')[0]) >= 5:
             super().__init__(processing_class=tokenizer, **kwargs)
         else:
-        super().__init__(tokenizer=tokenizer, **kwargs)
+            super().__init__(tokenizer=tokenizer, **kwargs)
         self.tokenizer = tokenizer
 
     def _generate_rollouts(self, model: nn.Module, inputs: Dict[str, torch.Tensor]) -> Dict[str, torch.Tensor]:

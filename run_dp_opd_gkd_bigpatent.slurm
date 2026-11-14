@@ -12,11 +12,9 @@
 #SBATCH --mem=64G
 #SBATCH --time=2-00:00:00
 #
-#SBATCH --mail-user=fkhadem@scu.edu
-#SBATCH --mail-type=END,FAIL
 
-# Go to project directory on WAVE
-cd /WAVE/users2/unix/fkhadem/dp_opd
+# Submit from the repository directory, or set PROJECT_DIR explicitly.
+cd "${PROJECT_DIR:-${SLURM_SUBMIT_DIR:-.}}" || exit 1
 
 # Use only the venv (do not load Python module — it can pull in an older PyArrow on compute nodes)
 source ~/venvs/dpopd_env/bin/activate

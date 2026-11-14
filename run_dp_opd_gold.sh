@@ -54,8 +54,11 @@ fi
 # Change teacher_model_name to a model with different tokenizer
 # e.g., meta-llama/Llama-3.2-1B, Qwen/Qwen2.5-0.5B, etc.
 
+# Override DATA_DIR with your preprocessed Yelp directory.
+DATA_DIR="${DATA_DIR:-./data/yelp}"
+
 python train_dp_opd_gold.py \
-    --data_dir /Users/sajad/Documents/New\ research/data/yelp \
+    --data_dir "$DATA_DIR" \
     --dataset_name yelp \
     --student_model_name distilgpt2 \
     --teacher_model_name gpt2-large \
