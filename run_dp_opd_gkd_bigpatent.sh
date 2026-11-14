@@ -3,7 +3,7 @@
 # Run DP-OPD with PrivateGKDTrainer on Big Patent dataset
 #
 # Based on DP-Distill paper specifications:
-#   - 200K training samples (increased from 150K)
+#   - 150K training samples 
 #   - 5K validation/test samples
 #   - Uses patent abstracts as text
 #   - Uses CPC (Cooperative Patent Classification) codes as control codes
@@ -17,8 +17,8 @@
 
 export TRL_EXPERIMENTAL_SILENCE=1
 
-# Dataset sizes - Updated for 200K training samples
-MAX_TRAIN_SAMPLES=200000  # 200K samples (increased from 150K)
+# Dataset sizes - 150K training samples
+MAX_TRAIN_SAMPLES=150000  # 150K samples
 MAX_EVAL_SAMPLES=5000     # Paper: 5K
 
 # Quick test run (uncomment for testing)
@@ -37,7 +37,7 @@ USE_CPU=False  # GPU training enabled
 # Data directory - UPDATE THIS to your Big Patent data location
 # New server (35.193.77.102): /workspace/data/big_patent
 # Old server: /home/fkhadem/Documents/data/big_patent
-# Local Mac: /Users/fkhadem/Documents/New\ research/data/big_patent
+# Local Mac: /Users/sajad/Documents/New\ research/data/big_patent
 # DATA_DIR=/workspace/data/big_patent
 DATA_DIR=/Users/fkhadem/Documents/New\ research/data/big_patent
 
@@ -68,7 +68,7 @@ python3 train_dp_opd_gkd.py \
     --student_model_name distilgpt2 \
     --teacher_model_name gpt2-large \
     --use_cc \
-    --beta 0.5 \
+    --beta 0.0 \
     --lmbda 1.0 \
     --distill_temperature 1.0 \
     --sequence_len 128 \

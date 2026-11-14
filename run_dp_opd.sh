@@ -50,7 +50,7 @@ else
 fi
 
 python train_dp_opd.py \
-    --data_dir /Users/fkhadem/Documents/New\ research/data/yelp \
+    --data_dir /Users/sajad/Documents/New\ research/data/yelp \
     --dataset_name yelp \
     --student_model_name distilgpt2 \
     --teacher_model_name gpt2-large \
