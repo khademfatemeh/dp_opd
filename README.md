@@ -14,7 +14,7 @@ DP-OPD trains a student LM with DP-SGD while distilling from a frozen public tea
 
 | Off-policy | On-policy (DP-OPD) |
 |:----------:|:------------------:|
-| ![DP off-policy KD](figures/DP_off_Policy_KD.jpg) | ![DP on-policy KD](figures/DP_ON_Policy_KD.jpg) |
+| ![DP off-policy KD](figures/DP_off_Policy_KD_revised.jpg) | ![DP on-policy KD](figures/DP_ON_Policy_KD_revised.jpg) |
 | *Teacher on fixed/dataset trajectories.* | *Teacher on student-generated trajectories.* |
 
 In DP-OPD, teacher targets are evaluated on **student-generated** trajectories, and privacy is enforced solely through DP-SGD on student updates.
