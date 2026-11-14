@@ -208,7 +208,7 @@ if __name__ == "__main__":
     # import sys 
     # sys.argv = [
     #     "train_dp_opd_gkd.py",
-    #     "--data_dir", "/Users/fkhadem/Documents/New research/data/yelp",
+    #     "--data_dir", "/Users/sajad/Documents/New research/data/yelp",
     #     "--dataset_name", "yelp",
     #     "--student_model_name", "distilgpt2",
     #     "--teacher_model_name", "gpt2-large",
