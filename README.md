@@ -1,4 +1,4 @@
-This repository is the implementation of the paper **"DP-OPD: Differentially Private On-Policy Distillation for Language Models"** ([arXiv link](https://arxiv.org/abs/XXXX.XXXXX)). The experiments reported in the paper were run using **PrivateGKDTrainer** (`dp_opd_gkd_trainer.py`).
+This repository is the implementation of the paper **"DP-OPD: Differentially Private On-Policy Distillation for Language Models"**. The experiments reported in the paper were run using **PrivateGKDTrainer** (`dp_opd_gkd_trainer.py`).
 
 ## Method
 
