@@ -320,6 +320,3 @@ override. For example:
 DATA_DIR=/path/to/data/big_patent bash run_dp_opd_gkd_bigpatent.sh
 DATA_DIR=/path/to/data/yelp bash run_results.sh /path/to/checkpoint
 ```
-
-For Slurm, submit from the repository directory or set `PROJECT_DIR` to its path.
-Adjust partition, resources, and virtual-environment location for your cluster.
