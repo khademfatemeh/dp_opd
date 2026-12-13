@@ -1,4 +1,12 @@
-This repository is the implementation of the paper **"DP-OPD: Differentially Private On-Policy Distillation for Language Models"**. The experiments reported in the paper were run using **PrivateGKDTrainer** (`dp_opd_gkd_trainer.py`).
+# DP-OPD: Differentially Private On-Policy Distillation for Language Models
+
+**Fatemeh Khadem, Sajad Mousavi, Yi Fang, and Yuhong Liu**  
+**Accepted for publication in *Proceedings on Privacy Enhancing Technologies (PoPETs)*, 2027.**
+
+- **Paper (arXiv):** https://arxiv.org/abs/2604.04461
+- **Code:** https://github.com/khademfatemeh/dp_opd
+
+This repository contains the implementation of DP-OPD. The paper's experiments used **PrivateGKDTrainer** (`dp_opd_gkd_trainer.py`) with a frozen GPT-2 Large teacher and a DistilGPT-2 student. At privacy budget ε = 2, the reported perplexities are **41.68 on Yelp** and **30.63 on BigPatent**. The best reported GKD setting is **β = 0 (forward KL)** with fully on-policy training (**λ = 1**).
 
 ## Method
 
@@ -115,7 +123,11 @@ python preprocess_big_patent.py \
 
 ## Training
 
+The commands below are illustrative configurations (including one-epoch examples), not exact reproductions of the paper's reported runs. For the paper's main DP-OPD results, use `PrivateGKDTrainer` with β=0 and λ=1; check the manuscript and experiment configurations for the full training schedule and privacy accounting.
+
 ### PrivateOPDTrainer
+
+This simple-trainer example uses reverse KL (β=1).
 
 ```bash
 python train_dp_opd.py \
@@ -124,7 +136,7 @@ python train_dp_opd.py \
   --student_model_name distilgpt2 \
   --teacher_model_name gpt2-large \
   --use_cc \
-  --beta 0.5 \
+  --beta 1.0 \
   --lmbda 1.0 \
   --sequence_len 128 \
   --prompt_max_length 64 \
@@ -143,6 +155,8 @@ python train_dp_opd.py \
 
 ### PrivateGKDTrainer
 
+This example uses the paper's best reported divergence setting (β=0, forward KL), but runs only one epoch for illustration.
+
 ```bash
 TRL_EXPERIMENTAL_SILENCE=1 python train_dp_opd_gkd.py \
   --data_dir /path/to/yelp_data \
@@ -150,7 +164,7 @@ TRL_EXPERIMENTAL_SILENCE=1 python train_dp_opd_gkd.py \
   --student_model_name distilgpt2 \
   --teacher_model_name gpt2-large \
   --use_cc \
-  --beta 1.0 \
+  --beta 0.0 \
   --lmbda 1.0 \
   --sequence_len 128 \
   --prompt_max_length 64 \
@@ -289,9 +303,10 @@ chmod +x run_results.sh
 - `--target_epsilon 2.0`: Consistent with dp_compress defaults
 - `--per_sample_max_grad_norm 1.0`: Per-example gradient clipping
 - Teacher is frozen, never consumes privacy budget
-- With β=1 and λ=1, OPD and GKD trainers produce equivalent results
+- At β=1 and λ=1, both OPD and GKD are configured for fully on-policy reverse-KL supervision; numerical equivalence depends on implementation details and settings.
 - GOLD trainer uses ULD loss for cross-tokenizer alignment
-- **Recommended config**: PrivateGKDTrainer with β=0.5 (JSD) gives lowest loss
+- **Paper's best reported perplexity configuration**: `PrivateGKDTrainer` with β=0 (forward KL) and λ=1 (fully on-policy). This is based on the reported perplexity ablation; β=0.5 may be useful for other objectives but was not the best setting in that experiment.
+- The one-epoch command examples above are illustrative, not complete reproduction recipes. The paper reports five training epochs on Yelp and forty on BigPatent; consult the manuscript and experiment configurations for the complete settings.
 
 ## Troubleshooting
 
@@ -320,3 +335,21 @@ override. For example:
 DATA_DIR=/path/to/data/big_patent bash run_dp_opd_gkd_bigpatent.sh
 DATA_DIR=/path/to/data/yelp bash run_results.sh /path/to/checkpoint
 ```
+## Citation
+
+If you use this work, please cite:
+
+```bibtex
+@article{khadem2027dpopd,
+  title   = {DP-OPD: Differentially Private On-Policy Distillation for Language Models},
+  author  = {Khadem, Fatemeh and Mousavi, Sajad and Fang, Yi and Liu, Yuhong},
+  journal = {Proceedings on Privacy Enhancing Technologies},
+  year    = {2027},
+  note    = {Accepted for publication},
+  eprint  = {2604.04461},
+  archivePrefix = {arXiv},
+  url     = {https://arxiv.org/abs/2604.04461}
+}
+```
+
+*The final journal DOI, volume, issue, and page range will be added after publication.*
